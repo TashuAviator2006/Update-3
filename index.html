@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soul Service — High WIN Signals</title>
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#111827;
+      --text:#e5e7eb;
+      --muted:#9ca3af;
+      --accent:#00ffd1;
+      --accent-2:#7c3aed;
+      --win:#22c55e;
+      --danger:#ef4444;
+      --glow:0 0 14px rgba(0,255,209,.35), 0 0 30px rgba(124,58,237,.25);
+    }
+    *{box-sizing:border-box}
+    html,body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,Helvetica,sans-serif}
+    body{margin:0;padding:16px}
+
+    .wrap{
+      max-width:920px;margin:0 auto;
+      display:grid;gap:16px
+    }
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;gap:12px
+    }
+    .brand{
+      display:flex;align-items:center;gap:10px
+    }
+    .brand .dot{
+      width:12px;height:12px;border-radius:50%;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      box-shadow:var(--glow)
+    }
+    .brand h1{
+      font-size:20px;margin:0;font-weight:700;letter-spacing:.3px
+    }
+    .sub{
+      font-size:12px;color:var(--muted)
+    }
+
+    .controls{
+      display:flex;gap:10px;flex-wrap:wrap
+    }
+    button{
+      background:linear-gradient(135deg,rgba(0,255,209,.12),rgba(124,58,237,.12));
+      color:var(--text);border:1px solid rgba(124,58,237,.35);
+      border-radius:10px;padding:10px 14px;font-weight:600;
+      cursor:pointer;transition:.2s ease;backdrop-filter:blur(4px)
+    }
+    button:hover{box-shadow:var(--glow);transform:translateY(-1px)}
+    button:active{transform:translateY(0)}
+    .ghost{
+      background:transparent;border:1px dashed rgba(124,58,237,.35)
+    }
+
+    .grid{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:12px
+    }
+    @media (max-width:640px){ .grid{grid-template-columns:1fr} }
+
+    .card{
+      background:linear-gradient(180deg,rgba(17,24,39,.85),rgba(17,24,39,.7));
+      border:1px solid rgba(124,58,237,.25);
+      border-radius:14px;padding:14px;position:relative;overflow:hidden
+    }
+    .card:before{
+      content:"";position:absolute;inset:-30% -30% auto auto;
+      width:180px;height:180px;border-radius:50%;
+      background:radial-gradient(closest-side,rgba(0,255,209,.15),transparent 70%);
+      filter:blur(20px);pointer-events:none
+    }
+
+    .signal-box{
+      display:flex;align-items:center;justify-content:space-between;gap:12px
+    }
+    .tag{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:10px;font-weight:700;min-width:120px;
+      background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.35)
+    }
+    .tag .label{font-size:11px;color:var(--muted);letter-spacing:.2px}
+    .tag .value{font-size:18px}
+    .time{
+      background:rgba(0,255,209,.10);border-color:rgba(0,255,209,.35)
+    }
+
+    .result{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:10px;font-weight:700;
+      background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);
+      color:var(--win)
+    }
+    .dot-s{
+      width:8px;height:8px;border-radius:50%;
+      background:var(--win);box-shadow:0 0 10px rgba(34,197,94,.5)
+    }
+
+    .row{display:flex;gap:8px;flex-wrap:wrap}
+    .hint{font-size:12px;color:var(--muted)}
+
+    .list{
+      display:grid;gap:10px
+    }
+    .item{
+      display:grid;grid-template-columns:90px 1fr 80px;gap:10px;
+      align-items:center;background:rgba(17,24,39,.6);
+      border:1px solid rgba(124,58,237,.25);border-radius:12px;padding:10px
+    }
+    .pill{
+      border-radius:999px;padding:5px 10px;font-weight:700;
+      border:1px solid rgba(124,58,237,.35);background:rgba(124,58,237,.12)
+    }
+    .pill.green{
+      border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.12);color:var(--win)
+    }
+
+    .footer{
+      display:flex;align-items:flex-start;justify-content:space-between;gap:12px
+    }
+    .count{font-size:12px;color:var(--muted)}
+    .mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="dot"></span>
+        <div>
+          <h1>Soul Service — Signals</h1>
+          <div class="sub">High odds, always‑WIN visual signals (viprbegaming‑style)</div>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="generate">Generate</button>
+        <button id="clear" class="ghost">Clear</button>
+      </div>
+    </header>
+
+    <!-- Live signals (compact, neon style) -->
+    <section class="grid">
+      <div class="card">
+        <div class="signal-box">
+          <div class="tag">
+            <span class="label">ODD</span>
+            <span class="value mono" id="odd-1">x11.99</span>
+          </div>
+          <div class="tag time">
+            <span class="label">TIME</span>
+            <span class="value mono" id="time-1">3:18 PM</span>
+          </div>
+          <div class="result" title="Always WIN">
+            <span class="dot-s"></span> WIN
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="signal-box">
+          <div class="tag">
+            <span class="label">ODD</span>
+            <span class="value mono" id="odd-2">x14.88</span>
+          </div>
+          <div class="tag time">
+            <span class="label">TIME</span>
+            <span class="value mono" id="time-2">3:32 PM</span>
+          </div>
+          <div class="result">
+            <span class="dot-s"></span> WIN
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="signal-box">
+          <div class="tag">
+            <span class="label">ODD</span>
+            <span class="value mono" id="odd-3">x15.00</span>
+          </div>
+          <div class="tag time">
+            <span class="label">TIME</span>
+            <span class="value mono" id="time-3">3:36 PM</span>
+          </div>
+          <div class="result">
+            <span class="dot-s"></span> WIN
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="signal-box">
+          <div class="tag">
+            <span class="label">ODD</span>
+            <span class="value mono" id="odd-4">x16.00</span>
+          </div>
+          <div class="tag time">
+            <span class="label">TIME</span>
+            <span class="value mono" id="time-4">3:41 PM</span>
+          </div>
+          <div class="result">
+            <span class="dot-s"></span> WIN
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px;">
+        <div class="hint">History (last 8 signals)</div>
+        <div class="count">Always WIN • High odds x8.00–x20.00</div>
+      </div>
+      <div class="list" id="history"></div>
+    </section>
+
+    <section class="footer">
+      <div class="hint">
+        <strong>Note:</strong> This is a visual imitation of vip‑style signals:
+        high multipliers only, outcomes rendered as WIN.
+      </div>
+      <div class="count mono" id="counter">Generated: 0</div>
+    </section>
+  </div>
+
+  <script>
+    // High odds (x8–x20), with a slight bias to mid-highs (x12–x17)
+    function randomHighOdd(){
+      const r = Math.random();
+      let odd;
+      if (r < 0.65){
+        odd = 12 + Math.random() * 5; // 12–17 (most frequent)
+      } else if (r < 0.9){
+        odd = 8 + Math.random() * 4;  // 8–12
+      } else {
+        odd = 17 + Math.random() * 3; // 17–20 (rare spice)
+      }
+      return `x${odd.toFixed(2)}`;
+    }
+
+    function formatTime(date = new Date()){
+      return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function nextMinuteTime(){
+      const d = new Date();
+      d.setMinutes(d.getMinutes() + 1);
+      return formatTime(d);
+    }
+
+    // Create a signal object
+    function makeSignal({ future=false } = {}){
+      return {
+        odd: randomHighOdd(),
+        time: future ? nextMinuteTime() : formatTime(),
+        outcome: "WIN"
+      };
+    }
+
+    // Render one signal into a slot
+    function renderSlot(i, sig){
+      document.getElementById(`odd-${i}`).textContent = sig.odd;
+      document.getElementById(`time-${i}`).textContent = sig.time;
+      // Outcome is fixed WIN visually; no extra render needed
+    }
+
+    // History management
+    const history = [];
+    const HISTORY_MAX = 8;
+    let generatedCount = 0;
+
+    function pushHistory(sig){
+      history.unshift(sig);
+      if (history.length > HISTORY_MAX) history.pop();
+      renderHistory();
+    }
+
+    function renderHistory(){
+      const wrap = document.getElementById('history');
+      wrap.innerHTML = '';
+      history.forEach((h, idx) => {
+        const row = document.createElement('div');
+        row.className = 'item';
+        row.innerHTML = `
+          <div class="pill mono">${h.time}</div>
+          <div class="mono">${h.odd}</div>
+          <div class="pill green mono">WIN</div>
+        `;
+        wrap.appendChild(row);
+      });
+    }
+
+    function updateCounter(){
+      document.getElementById('counter').textContent = `Generated: ${generatedCount}`;
+    }
+
+    // Generate button logic: update all four slots + push one to history
+    document.getElementById('generate').addEventListener('click', () => {
+      const s1 = makeSignal();
+      const s2 = makeSignal({ future:true });
+      const s3 = makeSignal({ future:true });
+      const s4 = makeSignal({ future:true });
+
+      renderSlot(1, s1);
+      renderSlot(2, s2);
+      renderSlot(3, s3);
+      renderSlot(4, s4);
+
+      // Record the first (live-time) signal to history
+      pushHistory(s1);
+      generatedCount++;
+      updateCounter();
+    });
+
+    // Clear button
+    document.getElementById('clear').addEventListener('click', () => {
+      ['1','2','3','4'].forEach(i => {
+        document.getElementById(`odd-${i}`).textContent = '—';
+        document.getElementById(`time-${i}`).textContent = '—';
+      });
+      history.length = 0;
+      renderHistory();
+      generatedCount = 0;
+      updateCounter();
+    });
+
+    // Initial render with sample values
+    (function init(){
+      const samples = [
+        { odd: 'x11.99', time: formatTime(), outcome:'WIN' },
+        { odd: 'x14.88', time: nextMinuteTime(), outcome:'WIN' },
+        { odd: 'x15.00', time: nextMinuteTime(), outcome:'WIN' },
+        { odd: 'x16.00', time: nextMinuteTime(), outcome:'WIN' }
+      ];
+      samples.forEach((s, i) => renderSlot(i+1, s));
+      updateCounter();
+    })();
+  </script>
+</body>
+</html>
